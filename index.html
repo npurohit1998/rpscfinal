@@ -199,6 +199,75 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
   .tbtn{font-size:.72rem;padding:8px 8px}
 }
 
+/* ── BOOKMARK BUTTON ── */
+.bm-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:2px 5px;transition:transform .2s;line-height:1}
+.bm-btn:hover{transform:scale(1.25)}
+.bm-banner{background:linear-gradient(135deg,#fffde7,#fff8e1);border-left:4px solid var(--gold);border-radius:0 9px 9px 0;padding:8px 12px;margin-top:8px;font-size:.78rem;color:#5d4037;display:none}
+.bm-banner.show{display:block}
+/* ── DAILY TARGET ── */
+.dt-wrap{background:linear-gradient(135deg,var(--navy),var(--light-navy));border-radius:14px;padding:16px;margin-bottom:14px;color:#fff}
+.dt-title{font-size:.9rem;font-weight:700;color:var(--gold);margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
+.dt-ring-wrap{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.dt-ring{width:72px;height:72px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:#fff;box-shadow:0 0 0 4px rgba(255,179,0,.25)}
+.dt-info{flex:1}
+.dt-bar{height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin:6px 0}
+.dt-bar-f{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .8s}
+.dt-nums{font-size:.75rem;color:rgba(255,255,255,.7)}
+.dt-nums strong{color:#fff}
+.dt-streak{display:flex;gap:6px;align-items:center;font-size:.78rem;color:rgba(255,255,255,.75);margin-top:4px}
+.dt-set{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.dt-input{width:72px;padding:6px 9px;border:1.5px solid rgba(255,255,255,.25);border-radius:7px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:.86rem;font-weight:700;text-align:center;outline:none}
+.dt-input:focus{border-color:var(--gold)}
+.dt-days{display:flex;gap:4px;margin-top:10px}
+.dt-day{width:22px;height:22px;border-radius:4px;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.dt-day.done{background:var(--green);color:#fff}
+.dt-day.miss{background:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+.dt-day.today{border:2px solid var(--gold)}
+/* ── SPACED REP badge ── */
+.sr-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:.65rem;font-weight:700;background:linear-gradient(135deg,#7b1fa2,#ab47bc);color:#fff;margin-left:5px;vertical-align:middle}
+/* ── QUIZ COUNT SELECTOR ── */
+.quiz-count-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
+.quiz-count-box{background:#fff;border-radius:16px;padding:22px;max-width:360px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.quiz-count-box h3{color:var(--deep-navy);font-size:1rem;margin-bottom:5px}
+.quiz-count-box p{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.qcount-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.qcopt{padding:10px 6px;border:2px solid #e0e4ef;border-radius:9px;background:#fff;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--navy);cursor:pointer;text-align:center;transition:var(--t)}
+.qcopt:hover,.qcopt.on{border-color:var(--saffron);background:#fff8f0;color:var(--saffron)}
+.qcopt.all{background:linear-gradient(135deg,var(--saffron),#E55000);color:#fff;border-color:transparent}
+
+/* ── REVISION BANK ── */
+.rev-chip{background:linear-gradient(135deg,#c62828,#e53935);color:#fff;padding:2px 7px;border-radius:5px;font-size:.68rem;font-weight:700}
+.rev-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.rfbtn{padding:5px 12px;border:1.5px solid #d0d8ef;border-radius:7px;background:#fff;font-family:inherit;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--muted);transition:var(--t)}
+.rfbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
+.rev-item{background:#fff;border-radius:11px;padding:13px;margin-bottom:9px;border-left:4px solid var(--red);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.rev-item .ri-q{font-weight:600;font-size:.87rem;color:var(--text);margin-bottom:8px;line-height:1.55}
+.rev-item .ri-ans{font-size:.8rem;margin-bottom:4px}
+.rev-item .ri-exp{font-size:.76rem;color:var(--muted);margin-top:5px;font-style:italic;line-height:1.6}
+.rev-item .ri-meta{font-size:.7rem;color:var(--saffron);margin-top:5px;font-weight:600}
+.rev-empty{text-align:center;padding:32px 16px;color:rgba(255,255,255,.5)}
+.rev-empty .ic{font-size:2.5rem;margin-bottom:8px}
+.rev-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.rstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px;text-align:center;color:#fff}
+.rstat .rsn{font-size:1.3rem;font-weight:800;color:var(--gold)}
+.rstat .rsl{font-size:.71rem;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* ── WEAK TOPICS DASHBOARD ── */
+.weak-card{background:#fff;border-radius:11px;padding:13px;margin-bottom:8px;border-left:4px solid var(--red);box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;align-items:center;gap:12px}
+.weak-rank{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+.wr1{background:#FF1744;color:#fff}
+.wr2{background:#FF6D00;color:#fff}
+.wr3{background:#FFC107;color:#fff}
+.wrN{background:#e0e4ef;color:var(--navy)}
+.weak-info{flex:1}
+.weak-name{font-weight:700;font-size:.86rem;color:var(--text)}
+.weak-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+.weak-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:5px}
+.weak-bar{flex:1;height:5px;background:#e0e4ef;border-radius:3px}
+.weak-bar-f{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),#FF6D00)}
+.weak-pct{font-size:.75rem;font-weight:700;color:var(--red);white-space:nowrap}
+.weak-action{flex-shrink:0}
+
 /* ── SUPABASE SETUP ── */
 .sb-setup{background:linear-gradient(135deg,#1a2a5e,#0D1B3E);border:2px solid var(--saffron);border-radius:14px;padding:18px;margin-bottom:14px;color:#fff}
 .sb-setup h3{color:var(--gold);font-size:.95rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -254,6 +323,10 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
     <button class="tbtn" onclick="goTab('p2')">💹 वाणिज्य</button>
     <button class="tbtn" onclick="goTab('mock')">📝 Mock Test</button>
     <button class="tbtn" onclick="goTab('prog')">📈 प्रगति</button>
+    <button class="tbtn" onclick="goTab('bookmarks')">📌 Bookmarks</button>
+    <button class="tbtn" onclick="goTab('daily')">🎯 Daily Target</button>
+    <button class="tbtn" onclick="goTab('revision')">📕 Revision Bank</button>
+    <button class="tbtn" onclick="goTab('weak')">📊 कमज़ोर टॉपिक्स</button>
     <button class="tbtn" onclick="goTab('manage')">⚙️ प्रश्न प्रबंधन</button>
     <button class="tbtn" onclick="goTab('supabase')">☁️ Cloud Sync</button>
   </div>
@@ -270,6 +343,7 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
       <div class="dcard" onclick="goTab('mock')"><div class="ic">🏆</div><div class="nm" id="hMock">0</div><div class="lb">Mock Tests दिए</div></div>
       <div class="dcard" onclick="goTab('prog')"><div class="ic">📊</div><div class="nm" id="hAcc">—</div><div class="lb">सटीकता</div></div>
     </div>
+    <div id="homeDailyWidget"></div>
     <div class="stitle">📄 प्रथम प्रश्न पत्र</div>
     <div class="sgrid" id="homeP1"></div>
     <div class="stitle" style="margin-top:16px">💹 वाणिज्य</div>
@@ -365,6 +439,88 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
     </div>
   </div>
 
+  <!-- BOOKMARKS -->
+  <div class="panel" id="panel-bookmarks">
+    <div class="card">
+      <div class="ctitle">📌 Bookmarks — महत्वपूर्ण प्रश्न</div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:11px">क्विज में ⭐ बटन दबाकर किसी भी प्रश्न को bookmark करें। यहाँ सभी saved प्रश्न मिलेंगे।</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px">
+        <button class="btn btn-p btn-sm" onclick="startBookmarkQuiz()">⭐ Bookmark क्विज</button>
+        <button class="btn btn-r btn-sm" onclick="clearBookmarks()">🗑 सभी हटाएं</button>
+      </div>
+      <div class="rev-filter" id="bmFilterBar"></div>
+      <div id="bookmarkList"></div>
+    </div>
+  </div>
+
+  <!-- DAILY TARGET -->
+  <div class="panel" id="panel-daily">
+    <div class="dt-wrap">
+      <div class="dt-title">
+        <span>🎯 आज का लक्ष्य</span>
+        <span id="dtDateLbl" style="font-size:.75rem;font-weight:500;color:rgba(255,255,255,.6)"></span>
+      </div>
+      <div class="dt-ring-wrap">
+        <div class="dt-ring" id="dtRing" style="background:conic-gradient(var(--saffron) 0%,rgba(255,255,255,.1) 0%)">0%</div>
+        <div class="dt-info">
+          <div class="dt-nums">आज हल किए: <strong id="dtDone">0</strong> / <strong id="dtGoal">20</strong> प्रश्न</div>
+          <div class="dt-bar"><div class="dt-bar-f" id="dtBarF" style="width:0%"></div></div>
+          <div class="dt-streak">🔥 Streak: <strong id="dtStreak" style="color:var(--gold);margin-left:2px">0 दिन</strong></div>
+        </div>
+      </div>
+      <div class="dt-days" id="dtDays"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">⚙️ लक्ष्य सेट करें</div>
+      <div class="dt-set">
+        <label style="font-size:.82rem;color:var(--muted);font-weight:600">रोज़ के प्रश्न:</label>
+        <input class="dt-input" type="number" id="dtGoalInput" min="5" max="300" value="20">
+        <button class="btn btn-p btn-sm" onclick="saveDailyGoal()">✅ सेव करें</button>
+        <button class="btn btn-s btn-sm" onclick="resetDailyData()">🔄 रीसेट</button>
+      </div>
+      <div style="margin-top:14px">
+        <div class="ctitle" style="margin-bottom:9px">📅 पिछले 14 दिन</div>
+        <div id="dtHistory"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">📊 सांख्यिकी</div>
+      <div class="dgrid" id="dtStats"></div>
+    </div>
+  </div>
+
+  <!-- REVISION BANK -->
+  <div class="panel" id="panel-revision">
+    <div class="rev-stats">
+      <div class="rstat"><div class="rsn" id="rvTotal">0</div><div class="rsl">❌ कुल गलत</div></div>
+      <div class="rstat"><div class="rsn" id="rvTopics">0</div><div class="rsl">📂 टॉपिक्स</div></div>
+      <div class="rstat"><div class="rsn" id="rvRevised">0</div><div class="rsl">✅ Revised</div></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">📕 Revision Bank — गलत उत्तर</div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:11px">क्विज में गलत किए सभी प्रश्न यहाँ सेव होते हैं। टॉपिक से फ़िल्टर करें और revision करें।</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px">
+        <button class="btn btn-p btn-sm" onclick="startRevisionQuiz()">🔄 Revision क्विज शुरू करें</button>
+        <button class="btn btn-r btn-sm" onclick="clearRevisionBank()">🗑 बैंक साफ़ करें</button>
+      </div>
+      <div class="rev-filter" id="revFilterBar"></div>
+      <div id="revBankList"></div>
+    </div>
+  </div>
+
+  <!-- WEAK TOPICS DASHBOARD -->
+  <div class="panel" id="panel-weak">
+    <div class="card">
+      <div class="ctitle">📊 कमज़ोर टॉपिक्स — प्रदर्शन विश्लेषण</div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:13px">गलत उत्तरों के आधार पर कमज़ोर टॉपिक्स की सूची — जहाँ सबसे ज़्यादा ध्यान देना है।</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px">
+        <button class="btn btn-p btn-sm" onclick="startSRQuiz()">⏱ Spaced Repetition क्विज</button>
+        <span style="font-size:.75rem;color:var(--muted);align-self:center">— कमज़ोर टॉपिक्स के प्रश्न ज़्यादा आते हैं</span>
+      </div>
+      <div id="weakTopicsList"></div>
+    </div>
+  </div>
+
   <!-- MANAGE / UPLOAD -->
   <div class="panel" id="panel-manage">
     <div class="card">
@@ -432,7 +588,20 @@ CREATE POLICY "Allow all" ON rpsc_progress FOR ALL USING (true) WITH CHECK (true
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════ -->
+<!-- QUIZ COUNT MODAL -->
+<div class="quiz-count-modal" id="quizCountModal" style="display:none">
+  <div class="quiz-count-box">
+    <h3 id="qcmTitle">क्विज शुरू करें</h3>
+    <p id="qcmSub">कितने प्रश्नों की क्विज लगाएं?</p>
+    <div class="qcount-opts" id="qcmOpts"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-p" style="flex:1" onclick="confirmQuizCount()">▶ शुरू करें</button>
+      <button class="btn btn-s" onclick="closeQuizCountModal()">✖ रद्द करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ -->
 <script>
 // ══════════════════════════════════════════════
 // SYLLABUS DATA
@@ -659,6 +828,15 @@ let progress = {};
 let mockHistory = [];
 let navStack = [];
 let quizState = {};
+// revisionBank: { tid: { tname, questions: [{...q, wrongCount, lastWrong, revised}] } }
+let revisionBank = {};
+let revFilterTid = 'all';
+let pendingQuizTid = null, pendingQuizName = null, pendingQuizCount = null;
+let bookmarks = {}; // { tid: { tname, questions:[...] } }
+let bmFilterTid = 'all';
+// Daily Target
+let dailyData = {}; // { 'YYYY-MM-DD': count }
+let dailyGoal = 20;
 
 // ══════════════════════════════════════════════
 // SUPABASE CONFIG
@@ -831,7 +1009,23 @@ function loadStorage() {
     if(pr) progress = JSON.parse(pr);
     const mh = localStorage.getItem('rpsc_mocks');
     if(mh) mockHistory = JSON.parse(mh);
+    const rb = localStorage.getItem('rpsc_revision');
+    if(rb) revisionBank = JSON.parse(rb);
+    const bm = localStorage.getItem('rpsc_bookmarks');
+    if(bm) bookmarks = JSON.parse(bm);
+    const dd = localStorage.getItem('rpsc_daily');
+    if(dd) { const d=JSON.parse(dd); dailyData=d.data||{}; dailyGoal=d.goal||20; }
   } catch(e){ console.error(e); }
+}
+
+function saveRevBank() {
+  localStorage.setItem('rpsc_revision', JSON.stringify(revisionBank));
+}
+function saveBookmarks() {
+  localStorage.setItem('rpsc_bookmarks', JSON.stringify(bookmarks));
+}
+function saveDailyData() {
+  localStorage.setItem('rpsc_daily', JSON.stringify({data:dailyData, goal:dailyGoal}));
 }
 
 function saveQDB(tid) {
@@ -895,6 +1089,29 @@ function updateStats() {
 function renderHome() {
   renderSubjectGrid('homeP1', P1, 'p1');
   renderSubjectGrid('homeP2', P2, 'p2');
+  renderHomeDailyWidget();
+}
+
+function renderHomeDailyWidget() {
+  const el = document.getElementById('homeDailyWidget');
+  if(!el) return;
+  const today = getTodayKey();
+  const done = dailyData[today]||0;
+  const pct = Math.min(100, Math.round(done/dailyGoal*100));
+  const ring = `conic-gradient(var(--saffron) 0% ${pct}%,rgba(0,0,0,.08) ${pct}% 100%)`;
+  let streak=0; let d=new Date();
+  while(true){ const k=d.toISOString().split('T')[0]; if((dailyData[k]||0)>=dailyGoal){streak++;d.setDate(d.getDate()-1);}else break; }
+  el.innerHTML=`<div style="background:linear-gradient(135deg,var(--navy),var(--light-navy));border-radius:13px;padding:13px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;cursor:pointer" onclick="goTab('daily')">
+    <div style="width:54px;height:54px;border-radius:50%;background:${ring};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:40px;height:40px;border-radius:50%;background:#1a2a5e;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:${pct>=100?'var(--green)':'var(--gold)'};">${pct}%</div>
+    </div>
+    <div style="flex:1">
+      <div style="color:#fff;font-weight:700;font-size:.88rem">🎯 आज का लक्ष्य: ${done}/${dailyGoal} प्रश्न</div>
+      <div style="height:5px;background:rgba(255,255,255,.12);border-radius:3px;margin:5px 0"><div style="width:${pct}%;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .6s"></div></div>
+      <div style="color:rgba(255,255,255,.6);font-size:.72rem">🔥 Streak: ${streak} दिन ${pct>=100?'| ✅ लक्ष्य पूरा!':''}</div>
+    </div>
+    <div style="color:rgba(255,255,255,.4);font-size:1.2rem">›</div>
+  </div>`;
 }
 
 function renderSubjectGrid(containerId, subjects, paper) {
@@ -941,13 +1158,16 @@ function renderTopicRow(t, paper) {
   const done = prog?.attempted||0;
   const bClass = t.avg>=2?'bh':t.avg>=1?'bm':'bl';
   const bText = t.avg>=2?'🔥 उच्च':t.avg>=1?'⚡ मध्यम':'💡 कम';
+  const prog2 = progress[t.id]||{};
+  const acc = prog2.attempted>0 ? Math.round(prog2.correct/prog2.attempted*100) : null;
+  const srBadge = (acc!==null && acc<50 && prog2.attempted>=3) ? '<span class="sr-badge">⏱ SR</span>' : '';
   return `<div class="titem" id="titem_${t.id}">
     <div class="trow" onclick="toggleUpload('${t.id}','${paper}')">
       <div>
-        <div class="tn">${t.name}
+        <div class="tn">${t.name}${srBadge}
           <span class="qchip" id="qc_${t.id}">${qcount} प्रश्न</span>
         </div>
-        <div class="tm">RPSC औसत: ${t.avg}/पेपर | हल: ${done}</div>
+        <div class="tm">RPSC औसत: ${t.avg}/पेपर | हल: ${done}${acc!==null?" | सटीकता: "+acc+"%":""}</div>
       </div>
       <div style="display:flex;align-items:center;gap:7px">
         <span class="badge ${bClass}">${bText}</span>
@@ -1199,8 +1419,42 @@ function updateTopicUI(tid) {
 function startQuiz(tid, tname) {
   const qs = QDB[tid];
   if(!qs || !qs.length){ alert('इस टॉपिक में प्रश्न नहीं हैं। पहले JSON अपलोड करें।'); return; }
-  const shuffled = shuffle([...qs]).slice(0,Math.min(30,qs.length));
-  launchQuiz(shuffled, tid, tname, 0, 0.33);
+  pendingQuizTid = tid;
+  pendingQuizName = tname;
+  const total = qs.length;
+  // Build count options
+  const counts = [];
+  [5,10,15,20,30].forEach(n=>{ if(n<=total) counts.push(n); });
+  if(!counts.includes(total)) counts.push(total);
+  document.getElementById('qcmTitle').textContent = tname;
+  document.getElementById('qcmSub').textContent = `कुल ${total} प्रश्न उपलब्ध — कितने लगाएं?`;
+  const optsEl = document.getElementById('qcmOpts');
+  optsEl.innerHTML = counts.map(n=>`<button class="qcopt" onclick="selectQCount(this,${n})">${n}</button>`).join('') +
+    `<button class="qcopt all" onclick="selectQCount(this,${total})">सभी<br><small>${total}</small></button>`;
+  pendingQuizCount = Math.min(20, total);
+  // Pre-select closest to 20
+  const btns = optsEl.querySelectorAll('.qcopt:not(.all)');
+  let best = btns[btns.length-1];
+  btns.forEach(b=>{ if(parseInt(b.textContent)<=20) best=b; });
+  if(best) best.classList.add('on');
+  document.getElementById('quizCountModal').style.display='flex';
+}
+
+function selectQCount(btn, n) {
+  pendingQuizCount = n;
+  document.querySelectorAll('.qcopt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function closeQuizCountModal() {
+  document.getElementById('quizCountModal').style.display='none';
+}
+
+function confirmQuizCount() {
+  closeQuizCountModal();
+  const qs = QDB[pendingQuizTid];
+  const shuffled = shuffle([...qs]).slice(0, pendingQuizCount);
+  launchQuiz(shuffled, pendingQuizTid, pendingQuizName, 0, 0.33);
 }
 
 function launchQuiz(questions, tid, tname, timeSecs, negative) {
@@ -1242,7 +1496,12 @@ function renderQ() {
     </div>
     <div class="pstrip"><div class="pstrip-f" style="width:${pct}%"></div></div>
     <div class="qcard">
-      <div class="qnum">प्रश्न ${current+1}</div>
+      <div class="qnum" style="display:flex;justify-content:space-between;align-items:center">
+        <span>प्रश्न ${current+1}</span>
+        <button class="bm-btn" onclick="toggleBookmark(${current})" id="bmBtn_${current}" title="Bookmark करें">
+          ${isBookmarked(q)?'⭐':'☆'}
+        </button>
+      </div>
       <div class="qtext">${q.q}</div>
       <div class="opts">
         ${q.o.map((opt,i)=>{
@@ -1267,12 +1526,44 @@ function renderQ() {
 }
 
 function pick(i) {
-  const { questions, current, answers, negative, tid } = quizState;
+  const { questions, current, answers, negative, tid, tname } = quizState;
   if(answers[current]!==null) return;
   quizState.answers[current]=i;
   if(!progress[tid]) progress[tid]={attempted:0,correct:0,skipped:0};
   progress[tid].attempted++;
-  if(i===questions[current].a) progress[tid].correct++;
+  const q = questions[current];
+  if(i===q.a) {
+    progress[tid].correct++;
+    // If previously wrong and now correct in revision, mark as revised
+    if(tid==='revision_quiz' && revisionBank[q._revTid]) {
+      const idx = revisionBank[q._revTid].questions.findIndex(r=>r.q===q.q);
+      if(idx>=0) revisionBank[q._revTid].questions[idx].revised = true;
+      saveRevBank();
+    }
+  } else {
+    // Save to revision bank
+    const rtid = tid==='revision_quiz' ? (q._revTid||'unknown') : tid;
+    const rname = tid==='revision_quiz' ? (q._revTname||tname) : tname;
+    if(!revisionBank[rtid]) revisionBank[rtid] = { tname: rname, questions: [] };
+    const existing = revisionBank[rtid].questions.find(r=>r.q===q.q);
+    if(existing) {
+      existing.wrongCount = (existing.wrongCount||1)+1;
+      existing.lastWrong = new Date().toLocaleDateString('hi-IN');
+      existing.revised = false;
+    } else {
+      revisionBank[rtid].questions.push({
+        ...q, wrongCount:1,
+        lastWrong: new Date().toLocaleDateString('hi-IN'),
+        revised: false,
+        _revTid: rtid, _revTname: rname
+      });
+    }
+    saveRevBank();
+  }
+  // Daily target tracking
+  const today = new Date().toISOString().split('T')[0];
+  dailyData[today] = (dailyData[today]||0) + 1;
+  saveDailyData();
   saveProg(); updateStats();
   renderQ();
 }
@@ -1336,6 +1627,7 @@ function showResults() {
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
           <button class="btn btn-p" onclick="retryQuiz()">🔄 फिर से</button>
           <button class="btn btn-n" onclick="reviewAnswers()">📋 समीक्षा</button>
+          ${wr>0?`<button class="btn" style="background:#c62828;color:#fff" onclick="closeQuiz();setTimeout(()=>goTab('revision'),100)">📕 Revision (${wr} गलत)</button>`:''}
           <button class="btn btn-s" onclick="closeQuiz()">🏠 वापस</button>
         </div>
       </div>
@@ -1343,8 +1635,12 @@ function showResults() {
 }
 
 function retryQuiz() {
-  const { tid, tname, timeSecs, negative } = quizState;
-  startQuiz(tid, tname);
+  const { tid, tname, timeSecs, negative, questions } = quizState;
+  if(tid==='revision_quiz'){ startRevisionQuiz(); return; }
+  const qs = QDB[tid];
+  if(!qs||!qs.length) return;
+  const shuffled = shuffle([...qs]).slice(0, questions.length);
+  launchQuiz(shuffled, tid, tname, timeSecs, negative);
 }
 
 function reviewAnswers() {
@@ -1489,6 +1785,10 @@ function goTab(tab) {
   document.getElementById('panel-'+tab)?.classList.add('on');
   if(tab==='prog') renderProgress();
   if(tab==='manage') renderManage(document.getElementById('manageSearch')?.value||'');
+  if(tab==='revision') renderRevisionBank();
+  if(tab==='weak') renderWeakTopics();
+  if(tab==='bookmarks') renderBookmarks();
+  if(tab==='daily') renderDailyTarget();
   if(tab==='supabase') { setTimeout(()=>{ document.getElementById('sbUrl').value=SB_URL||''; document.getElementById('sbKey').value=SB_KEY||''; },50); }
 }
 
@@ -1508,6 +1808,330 @@ function goBack() {
   const prev=navStack.pop()||'home';
   goTab(prev);
   document.getElementById('bc').style.display='none';
+}
+
+// ══════════════════════════════════════════════
+// BOOKMARKS
+// ══════════════════════════════════════════════
+function isBookmarked(q) {
+  return Object.values(bookmarks).some(b=>b.questions.some(bq=>bq.q===q.q));
+}
+
+function toggleBookmark(idx) {
+  const { questions, tid, tname } = quizState;
+  const q = questions[idx];
+  const rtid = tid==='revision_quiz'?(q._revTid||'bm_misc'):tid;
+  const rname = tid==='revision_quiz'?(q._revTname||tname):tname;
+  if(!bookmarks[rtid]) bookmarks[rtid]={tname:rname,questions:[]};
+  const pos = bookmarks[rtid].questions.findIndex(bq=>bq.q===q.q);
+  if(pos>=0) {
+    bookmarks[rtid].questions.splice(pos,1);
+    if(!bookmarks[rtid].questions.length) delete bookmarks[rtid];
+  } else {
+    bookmarks[rtid].questions.push({...q, _bmTid:rtid, _bmTname:rname, bmDate:new Date().toLocaleDateString('hi-IN')});
+  }
+  saveBookmarks();
+  renderQ(); // re-render to update star
+}
+
+function renderBookmarks() {
+  const allTids = Object.keys(bookmarks).filter(t=>bookmarks[t].questions.length>0);
+  const total = allTids.reduce((a,t)=>a+bookmarks[t].questions.length,0);
+  const filterBar = document.getElementById('bmFilterBar');
+  filterBar.innerHTML = `<button class="rfbtn ${bmFilterTid==='all'?'on':''}" onclick="setBmFilter('all')">⭐ सभी (${total})</button>` +
+    allTids.map(t=>`<button class="rfbtn ${bmFilterTid===t?'on':''}" onclick="setBmFilter('${t}')">${bookmarks[t].tname} (${bookmarks[t].questions.length})</button>`).join('');
+  const listEl = document.getElementById('bookmarkList');
+  if(!total) {
+    listEl.innerHTML='<div class="rev-empty"><div class="ic">⭐</div><p>कोई Bookmark नहीं है।<br><small>क्विज में ☆ दबाकर प्रश्न save करें।</small></p></div>'; return;
+  }
+  const showTids = bmFilterTid==='all'?allTids:[bmFilterTid];
+  listEl.innerHTML = showTids.map(tid=>{
+    const bm = bookmarks[tid];
+    return `<div style="margin-bottom:5px"><div style="font-size:.75rem;font-weight:700;color:var(--gold);padding:6px 0;text-transform:uppercase;letter-spacing:.5px">📂 ${bm.tname}</div>` +
+      bm.questions.map((q,i)=>`<div class="rev-item" style="border-left-color:var(--gold)">
+        <div class="ri-q">${q.q}</div>
+        <div style="font-size:.8rem;display:flex;flex-direction:column;gap:3px">
+          ${q.o.map((opt,j)=>`<span style="color:${j===q.a?'var(--green)':'var(--muted)'}">${'ABCD'[j]}) ${opt}${j===q.a?' ✓':''}</span>`).join('')}
+        </div>
+        ${q.exp?`<div class="ri-exp">💡 ${q.exp}</div>`:''}
+        <div class="ri-meta">⭐ ${q.bmDate||'—'}${q.src?' | 📌 '+q.src:''}</div>
+        <button class="btn btn-r btn-xs" style="margin-top:6px" onclick="removeBookmark('${tid}',${i})">🗑 हटाएं</button>
+      </div>`).join('') + '</div>';
+  }).join('');
+}
+
+function setBmFilter(tid) { bmFilterTid=tid; renderBookmarks(); }
+
+function removeBookmark(tid, idx) {
+  if(bookmarks[tid]) {
+    bookmarks[tid].questions.splice(idx,1);
+    if(!bookmarks[tid].questions.length) delete bookmarks[tid];
+    saveBookmarks(); renderBookmarks();
+  }
+}
+
+function clearBookmarks() {
+  if(!confirm('सभी Bookmarks हटाएं?')) return;
+  bookmarks={}; saveBookmarks(); bmFilterTid='all'; renderBookmarks();
+}
+
+function startBookmarkQuiz() {
+  const allTids = Object.keys(bookmarks).filter(t=>bookmarks[t].questions.length>0);
+  const showTids = bmFilterTid==='all'?allTids:[bmFilterTid];
+  let allQ=[];
+  showTids.forEach(tid=>bookmarks[tid].questions.forEach(q=>allQ.push({...q,_revTid:q._bmTid,_revTname:q._bmTname})));
+  if(!allQ.length){ alert('Bookmark क्विज के लिए प्रश्न नहीं हैं।'); return; }
+  launchQuiz(shuffle(allQ).slice(0,Math.min(20,allQ.length)),'bookmark_quiz','⭐ Bookmark क्विज',0,0);
+}
+
+// ══════════════════════════════════════════════
+// DAILY TARGET
+// ══════════════════════════════════════════════
+function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+
+function saveDailyGoal() {
+  const v = parseInt(document.getElementById('dtGoalInput').value);
+  if(!v||v<1){ alert('सही संख्या डालें।'); return; }
+  dailyGoal=v; saveDailyData(); renderDailyTarget();
+}
+
+function renderDailyTarget() {
+  const today = getTodayKey();
+  const done = dailyData[today]||0;
+  const pct = Math.min(100, Math.round(done/dailyGoal*100));
+  const ring = `conic-gradient(var(--saffron) 0% ${pct}%,rgba(255,255,255,.1) ${pct}% 100%)`;
+  document.getElementById('dtRing').style.background = ring;
+  document.getElementById('dtRing').textContent = pct+'%';
+  document.getElementById('dtDone').textContent = done;
+  document.getElementById('dtGoal').textContent = dailyGoal;
+  document.getElementById('dtBarF').style.width = pct+'%';
+  document.getElementById('dtGoalInput').value = dailyGoal;
+  // Date label
+  const opts={weekday:'long',day:'numeric',month:'long'};
+  document.getElementById('dtDateLbl').textContent = new Date().toLocaleDateString('hi-IN',opts);
+  // Streak calculation
+  let streak=0,d=new Date();
+  while(true){
+    const k=d.toISOString().split('T')[0];
+    if((dailyData[k]||0)>=dailyGoal){ streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  document.getElementById('dtStreak').textContent = streak+' दिन';
+  // Last 7 day dots
+  const days=['र','सो','म','बु','गु','शु','श'];
+  const dotEl = document.getElementById('dtDays');
+  const dots=[];
+  for(let i=6;i>=0;i--){
+    const dd=new Date(); dd.setDate(dd.getDate()-i);
+    const k=dd.toISOString().split('T')[0];
+    const cnt=dailyData[k]||0;
+    const done2=cnt>=dailyGoal;
+    const isToday=i===0;
+    dots.push(`<div class="dt-day ${done2?'done':'miss'} ${isToday?'today':''}" title="${k}: ${cnt} प्रश्न">${days[dd.getDay()]}</div>`);
+  }
+  dotEl.innerHTML=dots.join('');
+  // History table (last 14 days)
+  const histEl=document.getElementById('dtHistory');
+  const rows=[];
+  for(let i=0;i<14;i++){
+    const dd=new Date(); dd.setDate(dd.getDate()-i);
+    const k=dd.toISOString().split('T')[0];
+    const cnt=dailyData[k]||0;
+    if(cnt>0){
+      const pct2=Math.min(100,Math.round(cnt/dailyGoal*100));
+      rows.push(`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e8ecf8;font-size:.8rem">
+        <div style="width:90px;color:var(--muted)">${dd.toLocaleDateString('hi-IN',{day:'numeric',month:'short'})}</div>
+        <div style="flex:1;height:5px;background:#e0e4ef;border-radius:3px"><div style="width:${pct2}%;height:100%;border-radius:3px;background:${pct2>=100?'var(--green)':'var(--saffron)'}"></div></div>
+        <div style="width:60px;text-align:right;font-weight:700;color:${cnt>=dailyGoal?'var(--green)':'var(--saffron)'}">${cnt} प्रश्न</div>
+        <div style="width:30px;text-align:right">${cnt>=dailyGoal?'✅':'📚'}</div>
+      </div>`);
+    }
+  }
+  histEl.innerHTML=rows.join('')||'<p style="color:var(--muted);font-size:.82rem">अभी कोई डेटा नहीं।</p>';
+  // Stats grid
+  const allDays=Object.values(dailyData);
+  const totalDone=allDays.reduce((a,b)=>a+b,0);
+  const maxDay=allDays.length?Math.max(...allDays):0;
+  const avgDay=allDays.length?Math.round(totalDone/allDays.length):0;
+  document.getElementById('dtStats').innerHTML=`
+    <div class="dcard"><div class="ic">📊</div><div class="nm" style="font-size:1.1rem">${totalDone}</div><div class="lb">कुल हल किए</div></div>
+    <div class="dcard"><div class="ic">🏆</div><div class="nm" style="font-size:1.1rem">${maxDay}</div><div class="lb">एक दिन सर्वाधिक</div></div>
+    <div class="dcard"><div class="ic">📅</div><div class="nm" style="font-size:1.1rem">${avgDay}</div><div class="lb">दैनिक औसत</div></div>
+    <div class="dcard"><div class="ic">🔥</div><div class="nm" style="font-size:1.1rem">${streak}</div><div class="lb">Streak (दिन)</div></div>`;
+}
+
+function resetDailyData() {
+  if(!confirm('Daily Target डेटा रीसेट करें?')) return;
+  dailyData={}; dailyGoal=20; saveDailyData(); renderDailyTarget();
+}
+
+// ══════════════════════════════════════════════
+// ══════════════════════════════════════════════
+// REVISION BANK
+// ══════════════════════════════════════════════
+function renderRevisionBank() {
+  const allTids = Object.keys(revisionBank).filter(tid=>revisionBank[tid].questions.length>0);
+  const totalWrong = allTids.reduce((a,tid)=>a+revisionBank[tid].questions.length,0);
+  const totalRevised = allTids.reduce((a,tid)=>a+revisionBank[tid].questions.filter(q=>q.revised).length,0);
+  document.getElementById('rvTotal').textContent = totalWrong;
+  document.getElementById('rvTopics').textContent = allTids.length;
+  document.getElementById('rvRevised').textContent = totalRevised;
+
+  // Filter bar
+  const filterBar = document.getElementById('revFilterBar');
+  filterBar.innerHTML = `<button class="rfbtn ${revFilterTid==='all'?'on':''}" onclick="setRevFilter('all')">📂 सभी (${totalWrong})</button>` +
+    allTids.map(tid=>{
+      const cnt=revisionBank[tid].questions.length;
+      return `<button class="rfbtn ${revFilterTid===tid?'on':''}" onclick="setRevFilter('${tid}')">${revisionBank[tid].tname} (${cnt})</button>`;
+    }).join('');
+
+  // List
+  const listEl = document.getElementById('revBankList');
+  if(!totalWrong) {
+    listEl.innerHTML=`<div class="rev-empty"><div class="ic">🎉</div><p>शानदार! अभी कोई गलत उत्तर नहीं है।<br><small>क्विज खेलें — गलत उत्तर यहाँ आएंगे।</small></p></div>`;
+    return;
+  }
+  const showTids = revFilterTid==='all' ? allTids : [revFilterTid];
+  listEl.innerHTML = showTids.map(tid=>{
+    const rb = revisionBank[tid];
+    const qs = rb.questions.filter(q=>!q.revised);
+    if(!qs.length) return '';
+    return `<div style="margin-bottom:5px"><div style="font-size:.75rem;font-weight:700;color:var(--saffron);padding:6px 0;text-transform:uppercase;letter-spacing:.5px">📂 ${rb.tname}</div>` +
+      qs.map((q,i)=>`<div class="rev-item">
+        <div class="ri-q">${q.q}</div>
+        <div class="ri-ans">✅ <strong>सही उत्तर:</strong> <span style="color:var(--green);font-weight:600">${q.o[q.a]}</span></div>
+        ${q.exp?`<div class="ri-exp">💡 ${q.exp}</div>`:''}
+        <div class="ri-meta">❌ ${q.wrongCount||1} बार गलत | 🗓 ${q.lastWrong||'—'}${q.src?' | 📌 '+q.src:''}</div>
+        <div style="margin-top:7px;display:flex;gap:6px">
+          <button class="btn btn-g btn-xs" onclick="markRevised('${tid}',${i})">✅ Revised किया</button>
+          <button class="btn btn-r btn-xs" onclick="deleteRevItem('${tid}',${i})">🗑</button>
+        </div>
+      </div>`).join('') + '</div>';
+  }).join('') || `<div class="rev-empty"><div class="ic">✅</div><p>सभी प्रश्न Revised हो गए!</p></div>`;
+}
+
+function setRevFilter(tid) {
+  revFilterTid = tid;
+  renderRevisionBank();
+}
+
+function markRevised(tid, idx) {
+  const qs = revisionBank[tid]?.questions.filter(q=>!q.revised);
+  if(!qs || !qs[idx]) return;
+  const actualQ = revisionBank[tid].questions.find(q=>q===qs[idx]);
+  if(actualQ) actualQ.revised = true;
+  saveRevBank();
+  renderRevisionBank();
+  updateStats();
+}
+
+function deleteRevItem(tid, idx) {
+  const qs = revisionBank[tid]?.questions.filter(q=>!q.revised);
+  if(!qs || !qs[idx]) return;
+  const pos = revisionBank[tid].questions.indexOf(qs[idx]);
+  if(pos>=0) revisionBank[tid].questions.splice(pos,1);
+  if(!revisionBank[tid].questions.length) delete revisionBank[tid];
+  saveRevBank();
+  renderRevisionBank();
+}
+
+function clearRevisionBank() {
+  if(!confirm('सभी Revision Bank डेटा साफ़ करें?')) return;
+  revisionBank = {};
+  saveRevBank();
+  revFilterTid = 'all';
+  renderRevisionBank();
+}
+
+function startRevisionQuiz() {
+  const allTids = Object.keys(revisionBank).filter(tid=>revisionBank[tid].questions.length>0);
+  const showTids = revFilterTid==='all' ? allTids : [revFilterTid];
+  let allQ = [];
+  showTids.forEach(tid=>{
+    revisionBank[tid].questions.filter(q=>!q.revised).forEach(q=>{
+      allQ.push({...q, _revTid:tid, _revTname:revisionBank[tid].tname});
+    });
+  });
+  if(!allQ.length){ alert('Revision के लिए कोई प्रश्न नहीं है।'); return; }
+  const shuffled = shuffle(allQ).slice(0, Math.min(20, allQ.length));
+  launchQuiz(shuffled, 'revision_quiz', '📕 Revision क्विज', 0, 0);
+}
+
+// ══════════════════════════════════════════════
+// WEAK TOPICS DASHBOARD
+// ══════════════════════════════════════════════
+function renderWeakTopics() {
+  const allTopics = [];
+  [...P1,...P2].forEach(s=>s.topics.forEach(t=>{
+    const p = progress[t.id]||{};
+    const att = p.attempted||0;
+    const cor = p.correct||0;
+    const wr = att - cor;
+    const acc = att>0 ? Math.round(cor/att*100) : null;
+    const revWrong = revisionBank[t.id]?.questions.filter(q=>!q.revised).length||0;
+    if(att>0) allTopics.push({...t, att, cor, wr, acc, revWrong,
+      subj:[...P1,...P2].find(s=>s.topics.find(tt=>tt.id===t.id))?.name||''
+    });
+  }));
+
+  // Sort by accuracy ASC (worst first), then by wrongCount DESC
+  allTopics.sort((a,b)=>{
+    if(a.acc !== b.acc) return a.acc - b.acc;
+    return b.wr - a.wr;
+  });
+
+  const el = document.getElementById('weakTopicsList');
+  if(!allTopics.length){
+    el.innerHTML=`<div style="text-align:center;padding:32px;color:var(--muted)">
+      <div style="font-size:2.5rem;margin-bottom:8px">📊</div>
+      <p>अभी कोई डेटा नहीं है। क्विज खेलें और यहाँ देखें।</p>
+    </div>`; return;
+  }
+
+  el.innerHTML = allTopics.map((t,i)=>{
+    const rankClass = i===0?'wr1':i===1?'wr2':i===2?'wr3':'wrN';
+    const accPct = t.acc??0;
+    const qAvail = QDB[t.id]?.length||0;
+    return `<div class="weak-card">
+      <div class="weak-rank ${rankClass}">${i+1}</div>
+      <div class="weak-info">
+        <div class="weak-name">${t.name}</div>
+        <div class="weak-sub">${t.subj} | ${t.att} प्रश्न हल | ❌ ${t.wr} गलत${t.revWrong>0?` | 📕 ${t.revWrong} Revision में`:''}</div>
+        <div class="weak-bar-wrap">
+          <div class="weak-bar"><div class="weak-bar-f" style="width:${accPct}%"></div></div>
+          <div class="weak-pct">${accPct}% सही</div>
+        </div>
+      </div>
+      <div class="weak-action">
+        ${qAvail>0?`<button class="btn btn-p btn-xs" onclick="startQuiz('${t.id}','${t.name.replace(/'/g,"\\'")}')">▶ अभ्यास</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// SPACED REPETITION QUIZ
+// ══════════════════════════════════════════════
+function startSRQuiz() {
+  // Collect all topics, weight weak ones more
+  let pool = [];
+  const allTopics = [];
+  [...P1,...P2].forEach(s=>s.topics.forEach(t=>{
+    const p = progress[t.id]||{};
+    const att = p.attempted||0;
+    const cor = p.correct||0;
+    const acc = att>0 ? cor/att : 1;
+    const qs = QDB[t.id]||[];
+    if(!qs.length) return;
+    // Weight: weak (acc<0.5) = 3x, medium (0.5-0.7) = 2x, good = 1x
+    const weight = acc<0.5 ? 3 : acc<0.7 ? 2 : 1;
+    const shuffled = shuffle([...qs]);
+    const take = Math.min(10, shuffled.length);
+    for(let w=0;w<weight;w++) pool.push(...shuffled.slice(0,take).map(q=>({...q,_topic:t.name})));
+  }));
+  if(!pool.length){ alert('पहले टॉपिक्स में प्रश्न अपलोड करें।'); return; }
+  const final = shuffle(pool).slice(0,30);
+  launchQuiz(final,'sr_quiz','⏱ Spaced Repetition क्विज',0,0.33);
 }
 
 // ══════════════════════════════════════════════
