@@ -33,9 +33,31 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
 /* ── LAYOUT ── */
 .app{max-width:1200px;margin:0 auto;padding:14px 14px}
 
-/* ── TABS ── */
-.tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:13px;padding:4px;margin-bottom:16px;overflow-x:auto}
-.tbtn{flex:1;min-width:76px;padding:9px 10px;border:none;border-radius:10px;background:transparent;color:rgba(255,255,255,.6);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--t);white-space:nowrap}
+/* ── BOTTOM NAV (mobile) ── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:linear-gradient(180deg,#0D1B3E,#111d42);border-top:2px solid var(--saffron);padding:6px 0 env(safe-area-inset-bottom,6px)}
+.bnav-row{display:flex;justify-content:space-around;align-items:center}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border:none;background:transparent;color:rgba(255,255,255,.55);font-family:inherit;font-size:.6rem;font-weight:600;cursor:pointer;transition:var(--t);min-width:0}
+.bnav-btn .bni{font-size:1.3rem;line-height:1}
+.bnav-btn.on{color:var(--saffron)}
+.bnav-btn.on .bni{filter:drop-shadow(0 0 4px rgba(255,107,0,.6))}
+
+/* ── HAMBURGER / FULL MENU DRAWER ── */
+.menu-toggle{display:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:6px 10px;font-size:1.1rem;cursor:pointer;line-height:1}
+.menu-drawer{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6)}
+.menu-drawer.open{display:flex}
+.menu-inner{background:linear-gradient(180deg,#0D1B3E,#1a2a5e);width:min(80vw,300px);height:100%;overflow-y:auto;padding:20px 0;box-shadow:4px 0 24px rgba(0,0,0,.4)}
+.menu-head{padding:12px 18px 16px;border-bottom:2px solid rgba(255,107,0,.3);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.menu-head span{color:#fff;font-size:.9rem;font-weight:700}
+.menu-close{margin-left:auto;background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;font-size:1rem}
+.mdrawer-btn{width:100%;text-align:left;padding:12px 20px;border:none;background:transparent;color:rgba(255,255,255,.7);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:var(--t);border-left:3px solid transparent}
+.mdrawer-btn:hover{background:rgba(255,255,255,.07);color:#fff;border-left-color:rgba(255,107,0,.4)}
+.mdrawer-btn.on{background:rgba(255,107,0,.12);color:var(--saffron);border-left-color:var(--saffron)}
+.mdrawer-btn .mdi{font-size:1.1rem;width:22px;text-align:center}
+
+/* ── TABS (desktop only) ── */
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:13px;padding:4px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tbtn{flex:0 0 auto;padding:8px 14px;border:none;border-radius:10px;background:transparent;color:rgba(255,255,255,.6);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:var(--t);white-space:nowrap}
 .tbtn.on{background:linear-gradient(135deg,var(--saffron),#E55000);color:#fff;box-shadow:0 4px 14px rgba(255,107,0,.4)}
 .tbtn:hover:not(.on){background:rgba(255,255,255,.12);color:#fff}
 
@@ -191,12 +213,28 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
 .mcard-s{font-size:.72rem;color:var(--muted);margin-top:2px}
 .mcard-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 
-@media(max-width:600px){
+@media(max-width:768px){
   .hstats{display:none}
-  .app{padding:10px 9px}
+  .app{padding:10px 9px;padding-bottom:80px}
   .dgrid{grid-template-columns:repeat(2,1fr)}
-  .tabs{gap:3px}
-  .tbtn{font-size:.72rem;padding:8px 8px}
+  .tabs{display:none}
+  .bottom-nav{display:block}
+  .menu-toggle{display:block}
+  .sgrid{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .qcount-opts{grid-template-columns:repeat(3,1fr)}
+  .ptbl{font-size:.75rem}
+  .ptbl th,.ptbl td{padding:7px 7px}
+  .hdr-in{padding:8px 12px}
+  .logo-tx .t1{font-size:.9rem}
+  .logo-tx .t2{font-size:.6rem}
+  .logo-ic{width:36px;height:36px;font-size:17px}
+}
+@media(min-width:769px){
+  .bottom-nav{display:none!important}
+  .menu-toggle{display:none!important}
+  .menu-drawer{display:none!important}
 }
 
 /* ── BOOKMARK BUTTON ── */
@@ -305,6 +343,40 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
       <div class="hbadge"><span id="hA">0</span><small>हल किए</small></div>
       <div class="hbadge"><span id="hS">—</span><small>सटीकता</small></div>
     </div>
+    <button class="menu-toggle" onclick="openMenuDrawer()">☰</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION (Mobile) -->
+<div class="bottom-nav" id="bottomNav">
+  <div class="bnav-row">
+    <button class="bnav-btn on" onclick="goTab('home')" data-tab="home"><span class="bni">🏠</span>होम</button>
+    <button class="bnav-btn" onclick="goTab('p1')" data-tab="p1"><span class="bni">📄</span>Paper-I</button>
+    <button class="bnav-btn" onclick="goTab('p2')" data-tab="p2"><span class="bni">💹</span>वाणिज्य</button>
+    <button class="bnav-btn" onclick="goTab('mock')" data-tab="mock"><span class="bni">📝</span>Mock</button>
+    <button class="bnav-btn" onclick="goTab('daily')" data-tab="daily"><span class="bni">🎯</span>Target</button>
+    <button class="bnav-btn" onclick="openMenuDrawer()"><span class="bni">☰</span>और</button>
+  </div>
+</div>
+
+<!-- FULL MENU DRAWER -->
+<div class="menu-drawer" id="menuDrawer" onclick="closeMenuDrawerOutside(event)">
+  <div class="menu-inner" id="menuInner">
+    <div class="menu-head">
+      <span>📚 सभी विकल्प</span>
+      <button class="menu-close" onclick="closeMenuDrawer()">✕</button>
+    </div>
+    <button class="mdrawer-btn" onclick="goTabDrawer('home')" data-dtab="home"><span class="mdi">🏠</span>होम</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('p1')" data-dtab="p1"><span class="mdi">📄</span>प्रश्न पत्र-I</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('p2')" data-dtab="p2"><span class="mdi">💹</span>वाणिज्य</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('mock')" data-dtab="mock"><span class="mdi">📝</span>Mock Test</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('prog')" data-dtab="prog"><span class="mdi">📈</span>प्रगति</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('bookmarks')" data-dtab="bookmarks"><span class="mdi">📌</span>Bookmarks</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('daily')" data-dtab="daily"><span class="mdi">🎯</span>Daily Target</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('revision')" data-dtab="revision"><span class="mdi">📕</span>Revision Bank</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('weak')" data-dtab="weak"><span class="mdi">📊</span>कमज़ोर टॉपिक्स</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('manage')" data-dtab="manage"><span class="mdi">⚙️</span>प्रश्न प्रबंधन</button>
+    <button class="mdrawer-btn" onclick="goTabDrawer('supabase')" data-dtab="supabase"><span class="mdi">☁️</span>Cloud Sync</button>
   </div>
 </div>
 
@@ -334,8 +406,8 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
   <!-- HOME -->
   <div class="panel on" id="panel-home">
     <div class="notice">
-      <strong>📌 उपयोग विधि:</strong> किसी भी माइक्रो टॉपिक पर क्लिक करें → <strong>JSON अपलोड</strong> करें → क्विज खेलें। प्रश्न LocalStorage + <strong>☁️ Cloud (Supabase)</strong> में सेव होते हैं।
-      <br><strong>Cloud Sync:</strong> ☁️ Cloud Sync टैब → Supabase URL & Key डालें → एक बार setup करें, हमेशा के लिए sync!
+      <strong>📌 उपयोग विधि:</strong> टॉपिक पर क्लिक करें → <strong>JSON अपलोड</strong> करें → क्विज खेलें।
+      <br><strong>☁️ Full Cloud Sync:</strong> Revision Bank, Bookmarks, Daily Target, प्रगति — सब कुछ Supabase में sync होता है। मेनू से "Cloud Sync" टैब → एक बार setup करें, किसी भी device से access करें!
     </div>
     <div class="dgrid">
       <div class="dcard" onclick="goTab('p1')"><div class="ic">📄</div><div class="nm" id="hP1Q">0</div><div class="lb">Paper-I प्रश्न</div></div>
@@ -566,6 +638,10 @@ CREATE TABLE IF NOT EXISTS rpsc_progress (
   id TEXT PRIMARY KEY DEFAULT 'main',
   progress JSONB NOT NULL DEFAULT '{}',
   mock_history JSONB NOT NULL DEFAULT '[]',
+  revision_bank JSONB NOT NULL DEFAULT '{}',
+  bookmarks_data JSONB NOT NULL DEFAULT '{}',
+  daily_data JSONB NOT NULL DEFAULT '{}',
+  daily_goal INT NOT NULL DEFAULT 20,
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -851,7 +927,9 @@ function sbLoadConfig() {
     document.getElementById('sbUrl').value = SB_URL;
     document.getElementById('sbKey').value = SB_KEY;
     sbSetStatus('ok', `✅ Connected: ${SB_URL.replace('https://','').split('.')[0]}.supabase.co`);
-    sbLog('Supabase config loaded from localStorage.');
+    sbLog('Supabase config loaded. Cloud से data load हो रहा है...');
+    // Auto-pull on startup when connected
+    setTimeout(()=>sbPullData(), 800);
   }
 }
 
@@ -933,15 +1011,19 @@ async function sbSyncNow() {
         pushed++;
       }
     }
-    // Upsert progress
+    // Upsert progress + all user data
     await sbFetch('rpsc_progress', 'POST', {
       id: 'main',
       progress,
       mock_history: mockHistory,
+      revision_bank: revisionBank,
+      bookmarks_data: bookmarks,
+      daily_data: dailyData,
+      daily_goal: dailyGoal,
       updated_at: new Date().toISOString()
     });
     sbSetStatus('ok', `✅ Sync complete — ${pushed} topics pushed`);
-    sbLog(`✅ Sync हो गया! ${pushed} topics + progress cloud में सेव।`);
+    sbLog(`✅ Sync हो गया! ${pushed} topics + प्रगति + Revision + Bookmarks + Daily Target cloud में सेव।`);
   } catch(e) {
     sbSetStatus('err', '❌ Sync failed');
     sbLog('❌ Sync error: ' + e.message.substring(0,120));
@@ -965,13 +1047,17 @@ async function sbPullData() {
       });
       saveQDB();
     }
-    // Pull progress
-    const progRows = await sbFetch('rpsc_progress?id=eq.main&select=progress,mock_history');
+    // Pull progress + all user data
+    const progRows = await sbFetch('rpsc_progress?id=eq.main&select=progress,mock_history,revision_bank,bookmarks_data,daily_data,daily_goal');
     if(progRows && progRows.length) {
       const pr = progRows[0];
       if(pr.progress) { progress = pr.progress; }
       if(pr.mock_history) { mockHistory = pr.mock_history; }
-      saveProg(); saveMocks();
+      if(pr.revision_bank) { revisionBank = pr.revision_bank; saveRevBank(); }
+      if(pr.bookmarks_data) { bookmarks = pr.bookmarks_data; saveBookmarks(); }
+      if(pr.daily_data) { dailyData = pr.daily_data; }
+      if(pr.daily_goal) { dailyGoal = pr.daily_goal; }
+      saveProg(); saveMocks(); saveDailyData();
     }
     updateStats(); renderHome(); renderP1(); renderP2(); renderManage();
     sbSetStatus('ok', `✅ ${pulled} topics cloud से load हुए`);
@@ -995,7 +1081,12 @@ async function sbPushProgress() {
   if(!sbConnected) return;
   try {
     await sbFetch('rpsc_progress', 'POST', {
-      id: 'main', progress, mock_history: mockHistory, updated_at: new Date().toISOString()
+      id: 'main', progress, mock_history: mockHistory,
+      revision_bank: revisionBank,
+      bookmarks_data: bookmarks,
+      daily_data: dailyData,
+      daily_goal: dailyGoal,
+      updated_at: new Date().toISOString()
     });
   } catch(e) { console.warn('Progress push failed:', e.message); }
 }
@@ -1020,12 +1111,15 @@ function loadStorage() {
 
 function saveRevBank() {
   localStorage.setItem('rpsc_revision', JSON.stringify(revisionBank));
+  sbPushProgress();
 }
 function saveBookmarks() {
   localStorage.setItem('rpsc_bookmarks', JSON.stringify(bookmarks));
+  sbPushProgress();
 }
 function saveDailyData() {
   localStorage.setItem('rpsc_daily', JSON.stringify({data:dailyData, goal:dailyGoal}));
+  sbPushProgress();
 }
 
 function saveQDB(tid) {
@@ -1461,6 +1555,7 @@ function launchQuiz(questions, tid, tname, timeSecs, negative) {
   navStack.push(document.querySelector('.tbtn.on')?.getAttribute('onclick')?.match(/'(\w+)'/)?.[1]||'home');
   quizState = { questions, tid, tname, current:0, answers:new Array(questions.length).fill(null), startTime:Date.now(), timeSecs, negative, timerInt:null };
   document.getElementById('mainTabs').style.display='none';
+  document.getElementById('bottomNav').style.display='none';
   document.getElementById('bc').style.display='none';
   goTab('quiz');
   if(timeSecs>0) startTimer();
@@ -1584,6 +1679,7 @@ function confirmExit(){ if(confirm('क्विज बीच में छो�
 
 function closeQuiz() {
   document.getElementById('mainTabs').style.display='flex';
+  document.getElementById('bottomNav').style.display='';
   const prev = navStack.pop()||'home';
   goTab(prev);
 }
@@ -1776,10 +1872,33 @@ function openUploadFor(tid, paper) {
 // ══════════════════════════════════════════════
 // NAV
 // ══════════════════════════════════════════════
+// Menu drawer functions
+function openMenuDrawer() {
+  document.getElementById('menuDrawer').classList.add('open');
+}
+function closeMenuDrawer() {
+  document.getElementById('menuDrawer').classList.remove('open');
+}
+function closeMenuDrawerOutside(e) {
+  if(e.target===document.getElementById('menuDrawer')) closeMenuDrawer();
+}
+function goTabDrawer(tab) {
+  closeMenuDrawer();
+  goTab(tab);
+}
+
 function goTab(tab) {
   document.querySelectorAll('.tbtn').forEach(b=>{
     const t=b.getAttribute('onclick')?.match(/'(\w+)'/)?.[1];
     b.classList.toggle('on',t===tab);
+  });
+  // Update bottom nav
+  document.querySelectorAll('.bnav-btn[data-tab]').forEach(b=>{
+    b.classList.toggle('on', b.dataset.tab===tab);
+  });
+  // Update drawer
+  document.querySelectorAll('.mdrawer-btn[data-dtab]').forEach(b=>{
+    b.classList.toggle('on', b.dataset.dtab===tab);
   });
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
   document.getElementById('panel-'+tab)?.classList.add('on');
