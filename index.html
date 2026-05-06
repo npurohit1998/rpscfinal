@@ -324,6 +324,33 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:linear-gradient(13
 .sync-bar{display:none;align-items:center;gap:8px;padding:6px 12px;background:rgba(0,200,83,.12);border:1px solid rgba(0,200,83,.25);border-radius:8px;font-size:.75rem;color:#fff;margin-bottom:10px}
 .sync-bar.show{display:flex}
 .sync-bar.syncing{background:rgba(255,179,0,.12);border-color:rgba(255,179,0,.25)}
+
+/* ── EDIT QUESTION MODAL ── */
+.edit-modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:600;display:flex;align-items:center;justify-content:center;padding:12px;animation:fs .2s ease}
+.edit-box{background:#fff;border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.edit-box h3{color:var(--deep-navy);font-size:.95rem;font-weight:800;margin-bottom:14px;border-left:4px solid var(--saffron);padding-left:9px}
+.edit-field{margin-bottom:12px}
+.edit-field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.edit-field textarea,.edit-field input{width:100%;padding:9px 11px;border:1.5px solid #d8ddf0;border-radius:8px;font-family:inherit;font-size:.84rem;color:var(--text);outline:none;transition:var(--t);resize:vertical}
+.edit-field textarea:focus,.edit-field input:focus{border-color:var(--saffron)}
+.edit-opts-grid{display:grid;grid-template-columns:28px 1fr;gap:6px 8px;align-items:center;margin-bottom:12px}
+.edit-opts-grid label{font-size:.8rem;font-weight:700;color:var(--navy);text-align:center;width:28px;height:28px;border-radius:50%;background:#e8ecf8;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.edit-opts-grid label.correct{background:var(--green);color:#fff}
+.edit-opts-grid input[type="radio"]{display:none}
+.edit-diff-row{display:flex;gap:7px;margin-bottom:12px}
+.diff-btn{flex:1;padding:7px 4px;border:1.5px solid #d8ddf0;border-radius:7px;background:#fff;font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer;text-align:center;transition:var(--t);color:var(--muted)}
+.diff-btn.on{border-color:var(--saffron);background:#fff8f0;color:var(--saffron)}
+.edit-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #e8ecf8;margin-top:4px}
+.edit-btn-flag{background:#fff3cd;color:#856404;border:1.5px solid #ffc107}
+.edit-btn-del{background:#fce4ec;color:#c62828;border:1.5px solid #ef9a9a}
+.edit-btn-save{background:linear-gradient(135deg,var(--saffron),#E55000);color:#fff;border:none;flex:1}
+.edit-btn-cancel{background:#e8ecf8;color:var(--navy);border:none}
+.edit-btn-base{padding:9px 14px;border-radius:8px;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:var(--t);display:inline-flex;align-items:center;gap:5px}
+.flag-chip{display:inline-block;padding:1px 7px;border-radius:5px;font-size:.65rem;font-weight:700;background:#fff3cd;color:#856404;margin-left:5px;vertical-align:middle;border:1px solid #ffc107}
+.edit-toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--deep-navy);color:#fff;padding:9px 20px;border-radius:10px;font-size:.82rem;font-weight:600;z-index:700;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,107,0,.4)}
+.edit-toast.show{opacity:1}
+.edit-in-quiz-btn{position:absolute;top:8px;right:8px;background:rgba(255,107,0,.15);border:1.5px solid rgba(255,107,0,.4);color:var(--saffron);border-radius:7px;padding:4px 9px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit;transition:var(--t);z-index:10}
+.edit-in-quiz-btn:hover{background:rgba(255,107,0,.28)}
 </style>
 </head>
 <body>
@@ -676,6 +703,46 @@ CREATE POLICY "Allow all" ON rpsc_progress FOR ALL USING (true) WITH CHECK (true
     </div>
   </div>
 </div>
+
+<!-- EDIT QUESTION MODAL -->
+<div id="editModal" style="display:none" class="edit-modal" onclick="closeEditModalOutside(event)">
+  <div class="edit-box" id="editBox">
+    <h3>✏️ प्रश्न संपादित करें</h3>
+    <div class="edit-field">
+      <label>प्रश्न</label>
+      <textarea id="eQ" rows="3" placeholder="यहाँ प्रश्न लिखें..."></textarea>
+    </div>
+    <div class="edit-field">
+      <label>विकल्प (सही उत्तर पर क्लिक करें)</label>
+      <div class="edit-opts-grid" id="editOptsGrid"></div>
+    </div>
+    <div class="edit-field">
+      <label>विवरण / व्याख्या</label>
+      <textarea id="eExp" rows="2" placeholder="व्याख्या (वैकल्पिक)"></textarea>
+    </div>
+    <div class="edit-field">
+      <label>स्रोत</label>
+      <input type="text" id="eSrc" placeholder="जैसे: RPSC 2022">
+    </div>
+    <div class="edit-field">
+      <label>कठिनाई स्तर</label>
+      <div class="edit-diff-row">
+        <button class="diff-btn" onclick="setEditDiff('easy')">💚 Easy</button>
+        <button class="diff-btn" onclick="setEditDiff('medium')">🟡 Medium</button>
+        <button class="diff-btn" onclick="setEditDiff('hard')">🔴 Hard</button>
+      </div>
+    </div>
+    <div class="edit-actions">
+      <button class="edit-btn-base edit-btn-flag" onclick="flagEditQ()">🚩 Flag</button>
+      <button class="edit-btn-base edit-btn-del" onclick="deleteEditQ()">🗑️ Delete</button>
+      <button class="edit-btn-base edit-btn-cancel" onclick="closeEditModal()">✖ रद्द</button>
+      <button class="edit-btn-base edit-btn-save" onclick="saveEditQ()">💾 सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT TOAST -->
+<div class="edit-toast" id="editToast"></div>
 
 <!-- ══════════════════════════════ -->
 <script>
@@ -1591,11 +1658,14 @@ function renderQ() {
     </div>
     <div class="pstrip"><div class="pstrip-f" style="width:${pct}%"></div></div>
     <div class="qcard">
-      <div class="qnum" style="display:flex;justify-content:space-between;align-items:center">
+      <div class="qnum" style="display:flex;justify-content:space-between;align-items:center;position:relative">
         <span>प्रश्न ${current+1}</span>
-        <button class="bm-btn" onclick="toggleBookmark(${current})" id="bmBtn_${current}" title="Bookmark करें">
-          ${isBookmarked(q)?'⭐':'☆'}
-        </button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="bm-btn" onclick="toggleBookmark(${current})" id="bmBtn_${current}" title="Bookmark करें">
+            ${isBookmarked(q)?'⭐':'☆'}
+          </button>
+          <button class="edit-in-quiz-btn" onclick="openEditModal(${current})" title="प्रश्न संपादित करें">✏️ Edit</button>
+        </div>
       </div>
       <div class="qtext">${q.q}</div>
       <div class="opts">
@@ -1840,10 +1910,11 @@ function renderManage(filter='') {
 
   grid.innerHTML=filtered.map(t=>{
     const cnt=QDB[t.id]?.length||0;
+    const flagged=(QDB[t.id]||[]).filter(q=>q._flagged).length;
     return `<div class="mcard">
       <div class="mcard-h">
         <div>
-          <div class="mcard-n">${t.name}</div>
+          <div class="mcard-n">${t.name}${flagged>0?`<span class="flag-chip">🚩 ${flagged}</span>`:''}</div>
           <div class="mcard-s">${t.paper} | ${t.subj}</div>
         </div>
         <span style="font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;background:${cnt>0?'#e8f5e9':'#f3f3f3'};color:${cnt>0?'#2e7d32':'var(--muted)'}">${cnt} प्रश्न</span>
@@ -1851,6 +1922,7 @@ function renderManage(filter='') {
       <div class="mcard-actions">
         ${cnt>0?`<button class="btn btn-p btn-xs" onclick="startQuiz('${t.id}','${t.name.replace(/'/g,"\\'")}')">▶ क्विज</button>`:''}
         <button class="btn btn-s btn-xs" onclick="openUploadFor('${t.id}','${t.paper==='P-I'?'p1':'p2'}')">📥 अपलोड</button>
+        ${cnt>0?`<button class="btn btn-xs" style="background:#e8f0ff;color:var(--navy)" onclick="openManageEdit('${t.id}','${t.name.replace(/'/g,"\\'")}')">✏️ प्रश्न Edit</button>`:''}
         ${cnt>0?`<button class="btn btn-xs" style="background:#fff3e0;color:#e65100" onclick="exportJSON('${t.id}','${t.name.replace(/'/g,"\\'")}')">⬇ Export</button>`:''}
         ${cnt>0?`<button class="btn btn-r btn-xs" onclick="deleteAllQ('${t.id}','${t.name.replace(/'/g,"\\'")}')">🗑</button>`:''}
       </div>
@@ -2254,8 +2326,212 @@ function startSRQuiz() {
 }
 
 // ══════════════════════════════════════════════
-// UTILS
+// EDIT QUESTION FEATURE
 // ══════════════════════════════════════════════
+let editState = { tid: null, qIdx: null, diff: 'medium', correctAns: 0, fromQuiz: false, fromManage: false, manageQIdx: null };
+
+function openEditModal(quizIdx) {
+  // Called from quiz — editing current quiz question
+  const { questions, current, tid } = quizState;
+  const q = questions[quizIdx !== undefined ? quizIdx : current];
+  const realTid = (tid === 'revision_quiz' || tid === 'bookmark_quiz' || tid === 'sr_quiz' || tid === 'mock')
+    ? (q._revTid || q._bmTid || q._topic || null)
+    : tid;
+  // Find real index in QDB
+  let realIdx = -1;
+  if(realTid && QDB[realTid]) {
+    realIdx = QDB[realTid].findIndex(qq => qq.q === q.q);
+  }
+  editState = { tid: realTid, qIdx: realIdx, diff: q.diff || 'medium', correctAns: q.a, fromQuiz: true, fromManage: false };
+  populateEditModal(q);
+  document.getElementById('editModal').style.display = 'flex';
+}
+
+function openManageEdit(tid, tname) {
+  // Called from manage page — show question list to pick one
+  const qs = QDB[tid] || [];
+  if(!qs.length) { showEditToast('इस टॉपिक में कोई प्रश्न नहीं।'); return; }
+  editState = { tid, qIdx: null, diff: 'medium', correctAns: 0, fromQuiz: false, fromManage: true };
+  // Build picker modal inside editBox
+  const box = document.getElementById('editBox');
+  box.innerHTML = `<h3>✏️ प्रश्न चुनें — ${tname}</h3>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:11px">कुल ${qs.length} प्रश्न | जो edit करना है उस पर क्लिक करें</p>
+    <div style="max-height:60vh;overflow-y:auto">
+      ${qs.map((q,i)=>`<div onclick="pickManageQ('${tid}',${i})" style="padding:10px 12px;border-radius:9px;border:1.5px solid #e8ecf8;margin-bottom:7px;cursor:pointer;transition:.2s;background:#f8f9ff;font-size:.83rem;font-weight:600;color:var(--text)" onmouseover="this.style.borderColor='var(--saffron)'" onmouseout="this.style.borderColor='#e8ecf8'">
+        <span style="color:var(--saffron);font-size:.75rem;margin-right:6px">${i+1}.</span>${q.q.substring(0,80)}${q.q.length>80?'…':''}
+        ${q._flagged?'<span class="flag-chip">🚩 Flagged</span>':''}
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:12px">
+      <button class="edit-btn-base edit-btn-cancel" onclick="closeEditModal()" style="width:100%">✖ रद्द करें</button>
+    </div>`;
+  document.getElementById('editModal').style.display = 'flex';
+}
+
+function pickManageQ(tid, idx) {
+  const q = QDB[tid][idx];
+  editState.tid = tid;
+  editState.qIdx = idx;
+  editState.diff = q.diff || 'medium';
+  editState.correctAns = q.a;
+  editState.fromManage = true;
+  populateEditModal(q);
+}
+
+function populateEditModal(q) {
+  const box = document.getElementById('editBox');
+  box.innerHTML = `<h3>✏️ प्रश्न संपादित करें${q._flagged?'<span class="flag-chip">🚩 Flagged</span>':''}</h3>
+    <div class="edit-field">
+      <label>प्रश्न</label>
+      <textarea id="eQ" rows="3" placeholder="यहाँ प्रश्न लिखें...">${q.q}</textarea>
+    </div>
+    <div class="edit-field">
+      <label>विकल्प (✓ सही उत्तर चुनें)</label>
+      <div id="editOptsGrid"></div>
+    </div>
+    <div class="edit-field">
+      <label>विवरण / व्याख्या</label>
+      <textarea id="eExp" rows="2" placeholder="व्याख्या (वैकल्पिक)">${q.exp||''}</textarea>
+    </div>
+    <div class="edit-field">
+      <label>स्रोत</label>
+      <input type="text" id="eSrc" placeholder="जैसे: RPSC 2022" value="${q.src||''}">
+    </div>
+    <div class="edit-field">
+      <label>कठिनाई स्तर</label>
+      <div class="edit-diff-row" id="editDiffRow"></div>
+    </div>
+    <div class="edit-actions">
+      <button class="edit-btn-base edit-btn-flag" onclick="flagEditQ()">${q._flagged?'🚩 Unflag':'🚩 Flag'}</button>
+      <button class="edit-btn-base edit-btn-del" onclick="deleteEditQ()">🗑️ Delete</button>
+      <button class="edit-btn-base edit-btn-cancel" onclick="closeEditModal()">✖ रद्द</button>
+      <button class="edit-btn-base edit-btn-save" onclick="saveEditQ()">💾 सेव करें</button>
+    </div>`;
+  // Render options
+  renderEditOpts(q.o, editState.correctAns);
+  // Render difficulty
+  renderEditDiff(editState.diff);
+}
+
+function renderEditOpts(opts, correct) {
+  const grid = document.getElementById('editOptsGrid');
+  if(!grid) return;
+  grid.innerHTML = opts.map((opt, i) => `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+      <div onclick="setEditCorrect(${i})" style="width:28px;height:28px;border-radius:50%;background:${i===correct?'var(--green)':'#e8ecf8'};color:${i===correct?'#fff':'var(--navy)'};display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;cursor:pointer;flex-shrink:0;border:2px solid ${i===correct?'var(--green)':'transparent'};transition:.2s">${'ABCD'[i]}</div>
+      <input type="text" id="eOpt${i}" value="${opt}" style="flex:1;padding:7px 10px;border:1.5px solid ${i===correct?'var(--green)':'#d8ddf0'};border-radius:7px;font-family:inherit;font-size:.83rem;color:var(--text);outline:none;transition:.2s" onfocus="this.style.borderColor='var(--saffron)'" onblur="this.style.borderColor='${i===correct?'var(--green)':'#d8ddf0'}'">
+    </div>`).join('');
+}
+
+function renderEditDiff(current) {
+  const row = document.getElementById('editDiffRow');
+  if(!row) return;
+  ['easy','medium','hard'].forEach(d => {
+    const labels = {easy:'💚 Easy', medium:'🟡 Medium', hard:'🔴 Hard'};
+    row.innerHTML += `<button class="diff-btn${d===current?' on':''}" onclick="setEditDiff('${d}')">${labels[d]}</button>`;
+  });
+}
+
+function setEditCorrect(i) {
+  editState.correctAns = i;
+  const currOpts = ['A','B','C','D'].map((_,j) => document.getElementById('eOpt'+j)?.value || '');
+  renderEditOpts(currOpts, i);
+}
+
+function setEditDiff(d) {
+  editState.diff = d;
+  document.querySelectorAll('.diff-btn').forEach(b => {
+    b.classList.toggle('on', b.textContent.toLowerCase().includes(d));
+  });
+}
+
+function flagEditQ() {
+  const { tid, qIdx } = editState;
+  if(!tid || qIdx === null || qIdx < 0 || !QDB[tid]) {
+    showEditToast('❌ Flag करने के लिए टॉपिक नहीं मिला।'); return;
+  }
+  const q = QDB[tid][qIdx];
+  q._flagged = !q._flagged;
+  saveQDB(tid);
+  const isFlagged = q._flagged;
+  showEditToast(isFlagged ? '🚩 प्रश्न Flag किया गया!' : '✅ Flag हटाया गया।');
+  // Update button text
+  const flagBtn = document.querySelector('.edit-btn-flag');
+  if(flagBtn) flagBtn.textContent = isFlagged ? '🚩 Unflag' : '🚩 Flag';
+}
+
+function deleteEditQ() {
+  const { tid, qIdx, fromQuiz } = editState;
+  if(!tid || qIdx === null || qIdx < 0 || !QDB[tid]) {
+    showEditToast('❌ Delete के लिए टॉपिक नहीं मिला।'); return;
+  }
+  if(!confirm('यह प्रश्न हमेशा के लिए हटाएं?')) return;
+  QDB[tid].splice(qIdx, 1);
+  saveQDB(tid);
+  updateTopicUI(tid);
+  updateStats();
+  renderManage();
+  closeEditModal();
+  showEditToast('🗑️ प्रश्न हटा दिया गया!');
+  if(fromQuiz) {
+    // Remove from current quiz session too
+    const qi = quizState.questions.findIndex(q=>q.q === (QDB[tid]||[])[qIdx]?.q);
+    // Just re-render
+    renderQ();
+  }
+}
+
+async function saveEditQ() {
+  const { tid, qIdx, correctAns, diff, fromQuiz } = editState;
+  if(!tid || qIdx === null || qIdx < 0 || !QDB[tid]) {
+    showEditToast('❌ Save के लिए टॉपिक नहीं मिला।'); return;
+  }
+  const newQ = document.getElementById('eQ')?.value.trim();
+  const opts = ['A','B','C','D'].map((_,i)=>document.getElementById('eOpt'+i)?.value.trim()||'');
+  const exp = document.getElementById('eExp')?.value.trim();
+  const src = document.getElementById('eSrc')?.value.trim();
+  if(!newQ){ showEditToast('❌ प्रश्न खाली नहीं हो सकता।'); return; }
+  if(opts.some(o=>!o)){ showEditToast('❌ सभी विकल्प भरें।'); return; }
+  // Update QDB
+  const oldQ = QDB[tid][qIdx];
+  const updated = { ...oldQ, q: newQ, o: opts, a: correctAns, exp, src, diff, _edited: true, _editedAt: new Date().toLocaleDateString('hi-IN') };
+  QDB[tid][qIdx] = updated;
+  saveQDB(tid);
+  updateTopicUI(tid);
+  updateStats();
+  renderManage();
+  // Supabase sync
+  showEditToast('💾 Save हो रहा है...');
+  await sbPushTopic(tid);
+  showEditToast('✅ प्रश्न सेव हो गया! ☁️ Cloud sync हुआ।');
+  closeEditModal();
+  if(fromQuiz) {
+    // Update quiz session question too
+    const qInSession = quizState.questions.findIndex(q => q.q === oldQ.q);
+    if(qInSession >= 0) quizState.questions[qInSession] = { ...updated };
+    renderQ();
+  }
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').style.display = 'none';
+  // Restore modal inner HTML to default
+  document.getElementById('editBox').innerHTML = `<h3>✏️ प्रश्न संपादित करें</h3>`;
+}
+
+function closeEditModalOutside(e) {
+  if(e.target === document.getElementById('editModal')) closeEditModal();
+}
+
+function showEditToast(msg) {
+  const el = document.getElementById('editToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+
 function shuffle(arr) {
   for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
   return arr;
